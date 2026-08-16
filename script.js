@@ -3,15 +3,64 @@ document.addEventListener('DOMContentLoaded', () => {
     const userInput = document.getElementById('userInput');
     const sendBtn = document.getElementById('sendBtn');
     const chatForm = document.getElementById('chatForm');
+    const sidebar = document.getElementById('sidebar');
+    const sidebarToggle = document.getElementById('sidebarToggle');
+    const navLinks = document.querySelectorAll('.nav-link');
+    const tabs = document.querySelectorAll('.tab');
 
     // Add a welcome message from the bot
     addBotMessage("Hello! I'm your AI assistant. How can I help you today?");
+
+    // Sidebar toggle
+    sidebarToggle.addEventListener('click', () => {
+        sidebar.classList.toggle('active');
+        // Animate the hamburger to X
+        const bars = sidebarToggle.querySelectorAll('.bar');
+        if (sidebar.classList.contains('active')) {
+            bars[0].style.transform = 'rotate(45deg) translate(5px, 5px)';
+            bars[1].style.opacity = '0';
+            bars[2].style.transform = 'rotate(-45deg) translate(5px, -5px)';
+        } else {
+            bars[0].style.transform = 'none';
+            bars[1].style.opacity = '1';
+            bars[2].style.transform = 'none';
+        }
+    });
+
+    // Tab switching
+    navLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+            const tabId = link.getAttribute('data-tab');
+            
+            // Update active nav link
+            navLinks.forEach(l => l.classList.remove('active'));
+            link.classList.add('active');
+            
+            // Show active tab
+            tabs.forEach(tab => {
+                tab.classList.remove('active');
+                if (tab.id === tabId + '-tab') {
+                    tab.classList.add('active');
+                }
+            });
+        });
+    });
 
     // Function to add a user message
     function addUserMessage(message) {
         const messageDiv = document.createElement('div');
         messageDiv.classList.add('message', 'user-message');
-        messageDiv.textContent = message;
+        
+        const messageText = document.createElement('div');
+        messageText.textContent = message;
+        
+        const messageTime = document.createElement('div');
+        messageTime.classList.add('message-time');
+        messageTime.textContent = new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+        
+        messageDiv.appendChild(messageText);
+        messageDiv.appendChild(messageTime);
         chatBox.appendChild(messageDiv);
         scrollToBottom();
     }
@@ -20,9 +69,35 @@ document.addEventListener('DOMContentLoaded', () => {
     function addBotMessage(message) {
         const messageDiv = document.createElement('div');
         messageDiv.classList.add('message', 'bot-message');
-        messageDiv.textContent = message;
+        
+        const messageText = document.createElement('div');
+        messageText.textContent = message;
+        
+        const messageTime = document.createElement('div');
+        messageTime.classList.add('message-time');
+        messageTime.textContent = new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+        
+        messageDiv.appendChild(messageText);
+        messageDiv.appendChild(messageTime);
         chatBox.appendChild(messageDiv);
         scrollToBottom();
+    }
+
+    // Function to show typing indicator
+    function showTypingIndicator() {
+        const typingDiv = document.createElement('div');
+        typingDiv.classList.add('typing-indicator');
+        typingDiv.innerHTML = '<span></span><span></span><span></span>';
+        chatBox.appendChild(typingDiv);
+        scrollToBottom();
+        return typingDiv;
+    }
+
+    // Function to remove typing indicator
+    function removeTypingIndicator(element) {
+        if (element && element.parentNode) {
+            element.parentNode.removeChild(element);
+        }
     }
 
     // Function to scroll to the bottom of the chat box
@@ -43,6 +118,9 @@ document.addEventListener('DOMContentLoaded', () => {
             userInput.disabled = true;
             sendBtn.disabled = true;
             sendBtn.textContent = 'Sending...';
+            
+            // Show typing indicator
+            const typingElement = showTypingIndicator();
             
             // Send message to API
             fetch('https://agent-prod.studio.lyzr.ai/v3/inference/chat/', {
@@ -65,6 +143,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 return response.json();
             })
             .then(data => {
+                // Remove typing indicator
+                removeTypingIndicator(typingElement);
+                
                 // Re-enable input and button
                 userInput.disabled = false;
                 sendBtn.disabled = false;
@@ -86,6 +167,9 @@ document.addEventListener('DOMContentLoaded', () => {
             })
             .catch(error => {
                 console.error('Error:', error);
+                // Remove typing indicator
+                removeTypingIndicator(typingElement);
+                
                 // Re-enable input and button
                 userInput.disabled = false;
                 sendBtn.disabled = false;

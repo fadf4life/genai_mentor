@@ -3,19 +3,94 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lyzr AI Chat</title>
+    <title>GenAI Mastermind Mentor</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="chat-container">
-        <div class="chat-box" id="chatBox">
-            <!-- Messages will be appended here -->
+    <header>
+        <div class="header-content">
+            <h1>GenAI Mastermind Mentor</h1>
+            <button id="sidebarToggle" class="sidebar-toggle">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
         </div>
-        <form id="chatForm" class="chat-form">
-            <input type="text" id="userInput" placeholder="Type your message..." autocomplete="off" required>
-            <button type="button" id="sendBtn">Send</button>
-        </form>
+    </header>
+
+    <div class="container">
+        <aside class="sidebar" id="sidebar">
+            <ul class="sidebar-menu">
+                <li>
+                    <a href="#chat-tab" class="nav-link active" data-tab="chat">
+                        <i class="icon chat-icon">💬</i>
+                        <span class="nav-text">Chat</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#course-tab" class="nav-link" data-tab="course">
+                        <i class="icon course-icon">📚</i>
+                        <span class="nav-text">Course</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#quiz-tab" class="nav-link" data-tab="quiz">
+                        <i class="icon quiz-icon">❓</i>
+                        <span class="nav-text">Quiz</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#settings-tab" class="nav-link" data-tab="settings">
+                        <i class="icon settings-icon">⚙️</i>
+                        <span class="nav-text">Settings</span>
+                    </a>
+                </li>
+            </ul>
+        </aside>
+
+        <main class="main-content">
+            <div class="tabs-container">
+                <!-- Chat Tab -->
+                <div class="tab active" id="chat-tab">
+                    <div class="chat-box" id="chatBox">
+                        <!-- Messages will be appended here -->
+                    </div>
+                    <form id="chatForm" class="chat-form">
+                        <input type="text" id="userInput" placeholder="Type your message..." autocomplete="off" required>
+                        <button type="button" id="sendBtn">Send</button>
+                    </form>
+                </div>
+
+                <!-- Course Tab -->
+                <div class="tab" id="course-tab">
+                    <div class="course-content">
+                        <h2>Course Materials</h2>
+                        <p>Select a topic from the sidebar to view course content.</p>
+                        <!-- This will be populated dynamically or with static content -->
+                    </div>
+                </div>
+
+                <!-- Quiz Tab -->
+                <div class="tab" id="quiz-tab">
+                    <div class="quiz-content">
+                        <h2>Quiz Section</h2>
+                        <p>Test your knowledge with interactive quizzes.</p>
+                        <!-- Quiz implementation would go here -->
+                    </div>
+                </div>
+
+                <!-- Settings Tab -->
+                <div class="tab" id="settings-tab">
+                    <div class="settings-content">
+                        <h2>Settings</h2>
+                        <p>Adjust your preferences and API settings.</p>
+                        <!-- Settings implementation -->
+                    </div>
+                </div>
+            </div>
+        </main>
     </div>
+
     <script src="script.js"></script>
 </body>
 </html>
